@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Hollow Ascension</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#10131b;color:#eee;font-family:Georgia,serif;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+#game{height:100dvh;display:flex;flex-direction:column;padding:8px max(12px,env(safe-area-inset-right)) 8px max(12px,env(safe-area-inset-left));background:radial-gradient(ellipse at 50% 40%,#41404b,#141721 75%)}
+header{display:flex;justify-content:space-between;align-items:center;background:#161922;border:1px solid #66583b;border-radius:8px;padding:7px 12px;font-size:13px}
+.gold{color:#e6c478}
+#arena{flex:1;min-height:0;display:flex;align-items:center;justify-content:space-around;position:relative;background:linear-gradient(transparent 65%,#1118 66%)}
+.fighter{text-align:center;width:30%}
+.sprite{font-size:clamp(35px,14vh,100px);filter:drop-shadow(0 6px 10px #000)}
+.name{font-size:13px;color:#e6c478;margin:3px}
+.bar{height:13px;background:#421e25;border:1px solid #956b60;border-radius:5px;overflow:hidden;position:relative}
+.fill{height:100%;background:linear-gradient(#cf5656,#8c2525);transition:width .2s}
+.hptext{position:absolute;inset:0;font:10px Arial;text-align:center}
+#intent{font:12px Arial;color:#ffba82;margin-bottom:3px}
+#message{font-size:12px;text-align:center;color:#e6c478;min-height:18px}
+#controls{display:flex;align-items:center;justify-content:space-between;font:12px Arial;padding:4px}
+#end{background:#72552c;border:1px solid #e1bf79;border-radius:5px;padding:8px 18px}
+#hand{display:flex;justify-content:center;gap:7px;height:34vh;min-height:95px;max-height:190px}
+.card{flex:1;max-width:135px;min-width:0;position:relative;border:2px solid #9e8254;border-radius:9px;padding:5px;background:linear-gradient(#514337,#211f25);display:flex;flex-direction:column;align-items:center;justify-content:space-around;box-shadow:0 4px 8px #0008}
+.card.skill{background:linear-gradient(#28495a,#15232e);border-color:#719bab}
+.card.power{background:linear-gradient(#63477a,#2a193c);border-color:#b28bd3}
+.card:disabled{opacity:.42}
+.cost{position:absolute;left:3px;top:3px;background:#286eb0;border:1px solid #a6d6ff;border-radius:50%;width:20px;height:20px;line-height:18px;font-size:12px}
+.ctitle{font-size:clamp(10px,2.8vh,15px);font-weight:bold;margin-top:9px}
+.art{font-size:clamp(18px,7vh,42px)}
+.desc{font:clamp(9px,2.5vh,12px) Arial;text-align:center}
+#overlay{position:fixed;inset:0;background:#090c13ed;display:none;align-items:center;justify-content:center;flex-direction:column;z-index:10;padding:15px;text-align:center}
+#overlay h2{color:#e6c478;margin:6px}
+#choices{display:flex;gap:12px;justify-content:center;width:100%;margin:12px}
+#choices .card{height:150px}
+.action{background:#72552c;border:1px solid #d9b875;border-radius:6px;padding:10px 22px;margin:5px}
+#rotate{display:none}
+@media(orientation:portrait){
+#rotate{display:block;background:#302b20;color:#e6c478;text-align:center;padding:5px;font:12px Arial}
+#hand{flex-wrap:wrap;height:auto;max-height:none}
+#hand .card{flex:0 0 30%;height:115px}
+}
+</style>
+</head>
+<body>
+<div id="game">
+<div id="rotate">Rotate your phone for landscape combat.</div>
+<header>
+<span class="gold">HOLLOW ASCENSION</span>
+<span id="floor"></span>
+<span id="coins"></span>
+</header>
+<div id="arena">
+<div class="fighter">
+<div class="sprite">🛡️</div>
+<div class="name">The Wanderer</div>
+<div class="bar"><div class="fill" id="pbar"></div><div class="hptext" id="php"></div></div>
+<div id="stats"></div>
+</div>
+<div class="fighter">
+<div id="intent"></div>
+<div class="sprite" id="enemyArt"></div>
+<div class="name" id="enemyName"></div>
+<div class="bar"><div class="fill" id="ebar"></div><div class="hptext" id="ehp"></div></div>
+</div>
+</div>
+<div id="message"></div>
+<div id="controls">
+<span id="energy"></span>
+<span id="piles"></span>
+<button id="end" onclick="endTurn()">End Turn</button>
+</div>
+<div id="hand"></div>
+</div>
+<div id="overlay">
+<h2 id="heading"></h2>
+<div id="detail"></div>
+<div id="choices"></div>
+<button class="action" id="continue"></button>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const cards={
+Strike:{cost:1,type:'attack',art:'⚔️',desc:'Deal 6 damage.',dmg:6},
+Guard:{cost:1,type:'skill',art:'🛡️',desc:'Gain 5 block.',block:5},
+Cleave:{cost:1,type:'attack',art:'🪓',desc:'Deal 9 damage.',dmg:9},
+Fortify:{cost:1,type:'skill',art:'🏰',desc:'Gain 9 block.',block:9},
+Rage:{cost:1,type:'power',art:'🔥',desc:'Gain 2 strength this battle.',str:2},
+Bloodlust:{cost:2,type:'attack',art:'🩸',desc:'Deal 14 damage. Heal 3.',dmg:14,heal:3},
+Focus:{cost:0,type:'skill',art:'✨',desc:'Draw 1 card.',draw:1},
+Barrage:{cost:1,type:'attack',art:'🗡️',desc:'Deal 4 damage twice.',dmg:4,hits:2},
+Momentum:{cost:1,type:'power',art:'⚡',desc:'Gain 1 strength every turn.',growth:1},
+Renewal:{cost:1,type:'skill',art:'🌿',desc:'Heal 4 HP.',heal:4},
+Surge:{cost:0,type:'skill',art:'💎',desc:'Gain 1 energy.',energy:1}
+};
+const enemies=[
+{name:'Crypt Stalker',art:'💀',hp:28,atk:7},
+{name:'Ash Beast',art:'🐺',hp:35,atk:8},
+{name:'Hollow Knight',art:'👹',hp:42,atk:9},
+{name:'Venom Queen',art:'🕷️',hp:38,atk:10}
+];
+let hp,maxHp,stage,gold,deck,draw,discard,hand;
+let energy,block,strength,growth,enemy,attack,active,bonus;
+function shuffle(a){
+a=[...a];
+for(let i=a.length-1;i>0;i--){
+let j=Math.floor(Math.random()*(i+1));
+[a[i],a[j]]=[a[j],a[i]];
+}
+return a;
+}
+function start(){
+hp=maxHp=70;stage=1;gold=0;bonus=0;
+deck=['Strike','Strike','Strike','Strike','Guard','Guard','Guard','Cleave'];
+$('overlay').style.display='none';
+battle();
+}
+function battle(){
+let e=stage%5===0?
+{name:'The Abyss Lord',art:'🐉',hp:75,atk:14}:
+enemies[Math.floor(Math.random()*enemies.length)];
+enemy={...e,max:e.hp+stage*4};
+enemy.hp=enemy.max;
+enemy.atk+=Math.floor(stage*1.3);
+strength=bonus;growth=0;block=0;
+draw=shuffle(deck);discard=[];hand=[];
+active=true;
+$('overlay').style.display='none';
+newTurn();
+}
+function take(n){
+while(n--&&hand.length<8){
+if(!draw.length){
+draw=shuffle(discard);discard=[];
+}
+if(!draw.length)break;
+hand.push(draw.pop());
+}
+}
+function newTurn(){
+energy=3;block=0;strength+=growth;
+attack=enemy.atk+Math.floor(Math.random()*4);
+take(5);
+$('message').textContent='Choose your cards.';
+render();
+}
+function makeCard(name,fn,disabled=false){
+let c=cards[name],b=document.createElement('button');
+b.className='card '+c.type;
+b.disabled=disabled;
+b.innerHTML='<span class="cost">'+c.cost+'</span><span class="ctitle">'+name+'</span><span class="art">'+c.art+'</span><span class="desc">'+c.desc+'</span>';
+b.onclick=fn;
+return b;
+}
+function render(){
+$('floor').textContent='Floor '+stage;
+$('coins').textContent='Gold: '+gold;
+$('php').textContent=hp+' / '+maxHp;
+$('pbar').style.width=Math.max(0,hp/maxHp*100)+'%';
+$('ehp').textContent=Math.max(0,enemy.hp)+' / '+enemy.max;
+$('ebar').style.width=Math.max(0,enemy.hp/enemy.max*100)+'%';
+$('enemyName').textContent=enemy.name;
+$('enemyArt').textContent=enemy.art;
+$('intent').textContent='⚔ Attack: '+attack;
+$('stats').textContent='🛡 '+block+'  ⚔ '+strength;
+$('energy').textContent='⚡ Energy: '+energy;
+$('piles').textContent='Draw: '+draw.length+' | Discard: '+discard.length;
+$('hand').replaceChildren();
+hand.forEach((name,i)=>{
+$('hand').append(makeCard(name,()=>play(i),!active||cards[name].cost>energy));
+});
+$('end').disabled=!active;
+}
+function play(i){
+if(!active)return;
+let name=hand[i],c=cards[name];
+if(!c||energy<c.cost)return;
+energy-=c.cost;
+hand.splice(i,1);
+if(c.type!=='power')discard.push(name);
+if(c.dmg)enemy.hp-=(c.dmg+strength)*(c.hits||1);
+block+=c.block||0;
+strength+=c.str||0;
+growth+=c.growth||0;
+energy+=c.energy||0;
+hp=Math.min(maxHp,hp+(c.heal||0));
+if(c.draw)take(c.draw);
+$('message').textContent=name+' played.';
+if(enemy.hp<=0){victory();return}
+render();
+}
+function endTurn(){
+if(!active)return;
+let damage=Math.max(0,attack-block);
+hp-=damage;
+discard.push(...hand);hand=[];
+if(hp<=0){
+hp=0;active=false;render();
+show('Run Ended','You reached floor '+stage+'.','Restart Run',start);
+return;
+}
+newTurn();
+$('message').textContent='Enemy dealt '+damage+' damage.';
+}
+function show(title,detail,label,fn){
+$('heading').textContent=title;
+$('detail').textContent=detail;
+$('choices').replaceChildren();
+$('continue').textContent=label;
+$('continue').onclick=fn;
+$('overlay').style.display='flex';
+}
+function next(){
+stage++;battle();
+}
+function victory(){
+active=false;gold+=20+stage*3;
+render();
+if(stage%5===0){
+bonus++;
+hp=Math.min(maxHp,hp+15);
+}
+show('Victory!',stage%5===0?'Boss defeated! Permanent +1 strength and 15 HP restored.':'Choose a card to add to your deck.','Skip Reward',next);
+let pool=Object.keys(cards).filter(n=>!['Strike','Guard'].includes(n));
+shuffle(pool).slice(0,3).forEach(name=>{
+$('choices').append(makeCard(name,()=>{
+deck.push(name);next();
+}));
+});
+}
+start();
+</script>
+</body>
+</html>
