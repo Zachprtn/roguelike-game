@@ -8,60 +8,108 @@
 <title>Hollow Ascension</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#10131b;color:#eee;font-family:Georgia,serif;overflow:hidden}
+body{margin:0;background:#090b10;color:#eee;font-family:Georgia,serif;overflow:hidden}
 button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
-#game{height:100dvh;display:flex;flex-direction:column;padding:8px max(12px,env(safe-area-inset-right)) 8px max(12px,env(safe-area-inset-left));background:radial-gradient(ellipse at 50% 40%,#41404b,#141721 75%)}
-header{display:flex;justify-content:space-between;align-items:center;background:#161922;border:1px solid #66583b;border-radius:8px;padding:7px 12px;font-size:13px}
-.gold{color:#e6c478}
-#arena{flex:1;min-height:0;display:flex;align-items:center;justify-content:space-around;position:relative;background:linear-gradient(transparent 65%,#1118 66%)}
-.fighter{text-align:center;width:30%}
-.sprite{font-size:clamp(35px,14vh,100px);filter:drop-shadow(0 6px 10px #000)}
-.name{font-size:13px;color:#e6c478;margin:3px}
-.bar{height:13px;background:#421e25;border:1px solid #956b60;border-radius:5px;overflow:hidden;position:relative}
-.fill{height:100%;background:linear-gradient(#cf5656,#8c2525);transition:width .2s}
+#game{height:100dvh;display:flex;flex-direction:column;padding:6px max(12px,env(safe-area-inset-right)) 6px max(12px,env(safe-area-inset-left));background:#101219}
+header{display:flex;justify-content:space-between;align-items:center;padding:7px 12px;background:#171b24;border:1px solid #82673e;border-radius:6px;font-size:12px;color:#e7ce99}
+#arena{flex:1;min-height:0;position:relative;display:flex;align-items:flex-end;justify-content:space-around;overflow:hidden;background:radial-gradient(ellipse at center,#494239,#14171e 75%)}
+#dungeon{position:absolute;width:100%;height:100%;inset:0}
+.fighter{position:relative;width:32%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:5px}
+.sprite{width:100%;flex:1;min-height:0;filter:drop-shadow(4px 5px 5px #000)}
+.sprite svg{width:100%;height:100%}
+.name{color:#e6ca91;font-size:13px}
+.bar{height:12px;width:85%;background:#381b21;border:1px solid #a17e60;border-radius:4px;position:relative;overflow:hidden}
+.fill{height:100%;background:linear-gradient(#d75d53,#85262b);transition:width .25s}
 .hptext{position:absolute;inset:0;font:10px Arial;text-align:center}
-#intent{font:12px Arial;color:#ffba82;margin-bottom:3px}
-#message{font-size:12px;text-align:center;color:#e6c478;min-height:18px}
-#controls{display:flex;align-items:center;justify-content:space-between;font:12px Arial;padding:4px}
-#end{background:#72552c;border:1px solid #e1bf79;border-radius:5px;padding:8px 18px}
-#hand{display:flex;justify-content:center;gap:7px;height:34vh;min-height:95px;max-height:190px}
-.card{flex:1;max-width:135px;min-width:0;position:relative;border:2px solid #9e8254;border-radius:9px;padding:5px;background:linear-gradient(#514337,#211f25);display:flex;flex-direction:column;align-items:center;justify-content:space-around;box-shadow:0 4px 8px #0008}
-.card.skill{background:linear-gradient(#28495a,#15232e);border-color:#719bab}
-.card.power{background:linear-gradient(#63477a,#2a193c);border-color:#b28bd3}
-.card:disabled{opacity:.42}
-.cost{position:absolute;left:3px;top:3px;background:#286eb0;border:1px solid #a6d6ff;border-radius:50%;width:20px;height:20px;line-height:18px;font-size:12px}
-.ctitle{font-size:clamp(10px,2.8vh,15px);font-weight:bold;margin-top:9px}
-.art{font-size:clamp(18px,7vh,42px)}
-.desc{font:clamp(9px,2.5vh,12px) Arial;text-align:center}
-#overlay{position:fixed;inset:0;background:#090c13ed;display:none;align-items:center;justify-content:center;flex-direction:column;z-index:10;padding:15px;text-align:center}
-#overlay h2{color:#e6c478;margin:6px}
-#choices{display:flex;gap:12px;justify-content:center;width:100%;margin:12px}
-#choices .card{height:150px}
-.action{background:#72552c;border:1px solid #d9b875;border-radius:6px;padding:10px 22px;margin:5px}
+#stats,#intent{font:11px Arial;padding:3px;color:#f1c28d}
+#intent{position:absolute;top:3px;background:#29191cdd;border:1px solid #93514a;border-radius:5px;z-index:2}
+#message{text-align:center;font-size:11px;color:#d6c5a3;padding:3px}
+#controls{display:flex;align-items:center;justify-content:space-between;font:11px Arial;padding:3px 5px}
+#energy{color:#a8dfff;font-weight:bold}
+#end,.action{background:linear-gradient(#8c6c3a,#49351e);border:1px solid #d2b67c;border-radius:5px;padding:7px 16px}
+#hand{display:flex;justify-content:center;gap:5px;height:35dvh;min-height:85px;max-height:180px}
+.card{position:relative;flex:1;max-width:140px;min-width:0;border:2px solid #a78b56;border-radius:8px;padding:4px;background:linear-gradient(#49362b,#181820);display:flex;flex-direction:column;align-items:center;justify-content:space-between;box-shadow:inset 0 0 0 2px #17151a,0 4px 8px #0008}
+.card.skill{background:linear-gradient(#284654,#141e29);border-color:#789caa}
+.card.power{background:linear-gradient(#503966,#20172e);border-color:#b394d2}
+.card:active{transform:translateY(-4px)}
+.card:disabled{opacity:.4}
+.cost{position:absolute;left:2px;top:2px;background:radial-gradient(#71c5ff,#18518e);border:1px solid #d1edff;border-radius:50%;width:19px;height:19px;line-height:17px;font-size:11px;z-index:2}
+.ctitle{font-size:clamp(9px,2.9vh,15px);color:#ffe5b4;margin:2px 0 0 12px}
+.art{flex:1;width:100%;min-height:0;overflow:hidden}
+.art svg{height:100%;width:100%}
+.desc{font:clamp(9px,2.5vh,12px) Arial;text-align:center;min-height:24px}
+.kind{font:8px Arial;text-transform:uppercase;letter-spacing:1px;color:#c3b6a5}
+#overlay{position:fixed;inset:0;background:#080b12f5;display:none;align-items:center;justify-content:center;flex-direction:column;z-index:10;text-align:center;padding:10px}
+#overlay h2{color:#e8c88b;font-size:24px;margin:5px}
+#detail{font-size:12px;color:#c4c1ba;max-width:90%}
+#choices{display:flex;gap:10px;justify-content:center;width:100%;margin:8px}
+#choices .card{height:43dvh;max-height:180px}
+.float{position:absolute;top:25%;left:40%;font:bold 28px Georgia;color:#ff685b;text-shadow:2px 2px #000;animation:float .65s forwards;z-index:5;pointer-events:none}
+@keyframes float{to{transform:translateY(-45px);opacity:0}}
+.hit{animation:hit .3s}
+@keyframes hit{30%{transform:translateX(9px);filter:brightness(2)}60%{transform:translateX(-5px)}}
+.lunge{animation:lunge .3s}
+@keyframes lunge{50%{transform:translateX(22px)}}
 #rotate{display:none}
 @media(orientation:portrait){
-#rotate{display:block;background:#302b20;color:#e6c478;text-align:center;padding:5px;font:12px Arial}
-#hand{flex-wrap:wrap;height:auto;max-height:none}
-#hand .card{flex:0 0 30%;height:115px}
+#rotate{display:block;text-align:center;background:#392e1e;padding:5px;font:11px Arial}
+#hand{height:35dvh;flex-wrap:wrap;max-height:none}
+#hand .card{flex:0 0 30%;height:16dvh}
 }
 </style>
 </head>
 <body>
 <div id="game">
-<div id="rotate">Rotate your phone for landscape combat.</div>
+<div id="rotate">Rotate your phone for the best experience.</div>
 <header>
-<span class="gold">HOLLOW ASCENSION</span>
+<span>HOLLOW ASCENSION</span>
 <span id="floor"></span>
 <span id="coins"></span>
+<span>V0.2</span>
 </header>
 <div id="arena">
-<div class="fighter">
-<div class="sprite">🛡️</div>
+<svg id="dungeon" viewBox="0 0 800 240" preserveAspectRatio="none">
+<defs>
+<linearGradient id="wall" x2="0" y2="1">
+<stop stop-color="#10131a"/>
+<stop offset="1" stop-color="#39342f"/>
+</linearGradient>
+<radialGradient id="fire">
+<stop stop-color="#e6a44d" stop-opacity=".5"/>
+<stop offset="1" stop-color="#e6a44d" stop-opacity="0"/>
+</radialGradient>
+<pattern id="brick" width="90" height="38" patternUnits="userSpaceOnUse">
+<path d="M0 0H90V38H0ZM45 0V19M0 19H90M20 19V38" fill="none" stroke="#0c0d12" stroke-width="2"/>
+</pattern>
+</defs>
+<rect width="800" height="240" fill="url(#wall)"/>
+<rect width="800" height="200" fill="url(#brick)" opacity=".7"/>
+<path d="M300 200V90Q400-55 500 90V200Z" fill="#090b10" stroke="#62594a" stroke-width="12"/>
+<path d="M320 200V95Q400-20 480 95V200" fill="none" stroke="#252a31" stroke-width="5"/>
+<g fill="#27282c" stroke="#55514a" stroke-width="2">
+<path d="M70 0H110V200H70Z"/>
+<path d="M690 0H730V200H690Z"/>
+<path d="M190 0H215V200H190Z"/>
+<path d="M585 0H610V200H585Z"/>
+</g>
+<g>
+<circle cx="140" cy="75" r="100" fill="url(#fire)"/>
+<circle cx="660" cy="75" r="100" fill="url(#fire)"/>
+<path d="M130 80L140 120L150 80M650 80L660 120L670 80" stroke="#67523c" stroke-width="6"/>
+<path d="M140 85Q120 65 140 43Q136 62 151 62Q158 78 140 85M660 85Q640 65 660 43Q656 62 671 62Q678 78 660 85" fill="#ffae48"/>
+</g>
+<path d="M0 200H800V240H0Z" fill="#29292c"/>
+<g stroke="#101218" stroke-width="2">
+<path d="M0 218H800M400 200V240M200 200L120 240M600 200L680 240M300 200L260 240M500 200L540 240"/>
+</g>
+</svg>
+<div class="fighter" id="player">
+<div class="sprite" id="playerArt"></div>
 <div class="name">The Wanderer</div>
 <div class="bar"><div class="fill" id="pbar"></div><div class="hptext" id="php"></div></div>
 <div id="stats"></div>
 </div>
-<div class="fighter">
+<div class="fighter" id="opponent">
 <div id="intent"></div>
 <div class="sprite" id="enemyArt"></div>
 <div class="name" id="enemyName"></div>
@@ -84,27 +132,109 @@ header{display:flex;justify-content:space-between;align-items:center;background:
 </div>
 <script>
 const $=id=>document.getElementById(id);
+const svg=(body,view='0 0 160 160')=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${view}">${body}</svg>`;
+function knight(evil=false){
+let metal=evil?'#554957':'#8b9ba6';
+let dark=evil?'#26202d':'#394652';
+let glow=evil?'#ff5340':'#9bd8ff';
+return svg(`
+<ellipse cx="80" cy="150" rx="55" ry="7" fill="#000" opacity=".6"/>
+<path d="M53 50L27 140L85 126L112 144L105 50Z" fill="${evil?'#57232b':'#354b58'}" stroke="#171a21" stroke-width="3"/>
+<path d="M58 104L53 140L40 148H69L80 108L91 148H119L105 139L101 104Z" fill="${dark}" stroke="#171a21" stroke-width="3"/>
+<path d="M53 49L36 62L29 100L46 106L61 76M105 49L124 63L135 101L116 109L100 76" fill="${metal}" stroke="#20242c" stroke-width="3"/>
+<path d="M56 47L105 47L113 80L98 111H63L48 80Z" fill="${metal}" stroke="#20242c" stroke-width="3"/>
+<path d="M60 53L80 70L100 53L96 91L80 105L64 91Z" fill="${dark}"/>
+<path d="M58 19L70 8H92L104 22L101 46L80 58L59 46Z" fill="${metal}" stroke="#20242c" stroke-width="3"/>
+<path d="M60 30L80 34L102 29L99 40L80 45L62 40Z" fill="#10131a"/>
+<path d="M65 34L76 37M85 37L97 34" stroke="${glow}" stroke-width="3"/>
+${evil?'<path d="M62 25L45 5L49 34M100 25L118 5L112 34" fill="#8e7a66" stroke="#30252b" stroke-width="2"/>':''}
+<path d="M126 100L145 23L151 12L154 26L137 103Z" fill="#c8d2d6" stroke="#343943" stroke-width="2"/>
+<path d="M117 96L144 103" stroke="#b89958" stroke-width="5"/>
+<path d="M128 102L124 119" stroke="#59402d" stroke-width="6"/>
+<path d="M20 75L43 65L66 75L61 108L43 126L25 108Z" fill="${dark}" stroke="#b6a17a" stroke-width="3"/>
+<path d="M43 73V116M28 89H58" stroke="#9f8960" stroke-width="4"/>
+`);
+}
+function beast(){
+return svg(`
+<ellipse cx="80" cy="143" rx="67" ry="8" fill="#0008"/>
+<path d="M22 92L10 60L30 73L48 54L98 62L119 39L144 52L151 77L132 95L109 101L112 136H94L83 106L49 107L40 137H20L28 101Z" fill="#65534b" stroke="#211d22" stroke-width="4"/>
+<path d="M110 48L112 15L130 40L147 25L145 58" fill="#75635a" stroke="#211d22" stroke-width="3"/>
+<path d="M118 66L130 61L136 67L145 69" fill="none" stroke="#ff7648" stroke-width="4"/>
+<path d="M123 83L151 77L140 95Z" fill="#26171c"/>
+<path d="M130 82L135 90L140 80" fill="#ddd0ae"/>
+<path d="M36 75L48 61L58 78L69 60L83 79L95 65" fill="none" stroke="#99816b" stroke-width="5"/>
+`);
+}
+function skeleton(){
+return svg(`
+<ellipse cx="80" cy="150" rx="45" ry="6" fill="#0008"/>
+<g fill="none" stroke="#c5b99b" stroke-width="9" stroke-linecap="round">
+<path d="M80 48V106M80 105L60 127L54 147M80 105L99 127L108 147M58 62L38 88L48 112M101 62L120 87L135 68"/>
+</g>
+<g fill="none" stroke="#d5c8a8" stroke-width="5">
+<path d="M58 61Q80 82 102 61M58 72Q80 93 102 72M62 84Q80 102 98 84"/>
+</g>
+<path d="M58 20Q80 0 102 20L105 40L94 50L92 61H68L66 50L55 40Z" fill="#d8c9aa" stroke="#514a41" stroke-width="3"/>
+<path d="M62 31H76V42H63ZM84 31H98V42H85Z" fill="#25212a"/>
+<path d="M78 42L74 49H85Z" fill="#30262a"/>
+<path d="M69 54H91M75 50V60M84 50V60" stroke="#554a3d" stroke-width="2"/>
+<path d="M132 73L142 15L151 5L153 19L140 75Z" fill="#a9b1b8" stroke="#4e5056" stroke-width="2"/>
+`);
+}
+function spider(){
+return svg(`
+<ellipse cx="80" cy="145" rx="70" ry="8" fill="#0008"/>
+<g fill="none" stroke="#66546b" stroke-width="9" stroke-linecap="round">
+<path d="M58 72L25 35L8 80M52 85L20 65L5 120M53 96L25 100L14 143M65 102L47 120L40 147M102 72L135 35L152 80M108 85L140 65L155 120M107 96L135 100L146 143M95 102L113 120L120 147"/>
+</g>
+<ellipse cx="80" cy="64" rx="38" ry="46" fill="#34283f" stroke="#9b718c" stroke-width="3"/>
+<ellipse cx="80" cy="102" rx="27" ry="24" fill="#47334f" stroke="#211b2a" stroke-width="3"/>
+<path d="M62 118L68 139L76 119M84 119L92 139L98 118" fill="#c2b19c"/>
+<g fill="#f05b65"><circle cx="66" cy="98" r="5"/><circle cx="94" cy="98" r="5"/><circle cx="76" cy="108" r="4"/><circle cx="84" cy="108" r="4"/></g>
+<path d="M80 31L96 59L80 81L64 59Z" fill="#913c56"/>
+`);
+}
+function art(type){
+let bg='<rect x="3" y="3" width="94" height="74" rx="5" fill="#111722" stroke="#74654c"/>';
+let shapes={
+sword:'<path d="M20 65L65 10L85 5L80 25L34 70Z" fill="#b8d1df" stroke="#566777" stroke-width="2"/><path d="M25 65L75 15" stroke="#fff" stroke-width="2"/><path d="M16 49L47 74" stroke="#d1a65d" stroke-width="6"/><path d="M29 63L15 76" stroke="#84583b" stroke-width="7"/>',
+shield:'<path d="M50 8L82 20L77 49L50 72L23 49L18 20Z" fill="#526b80" stroke="#d2b77b" stroke-width="4"/><path d="M50 14V65M25 33H75" stroke="#c3aa77" stroke-width="6"/>',
+fire:'<path d="M50 7Q25 35 38 43Q13 33 21 57Q30 80 55 72Q88 68 78 40Q72 48 65 35Q66 20 50 7" fill="#e96538"/><path d="M50 32Q32 54 43 67Q62 78 67 55Z" fill="#ffd479"/>',
+magic:'<path d="M50 5L74 39L50 74L26 39Z" fill="#5689bf" stroke="#b3e6ff" stroke-width="3"/><path d="M50 5V74M26 39H74" stroke="#d4efff" stroke-width="2"/>',
+leaf:'<path d="M15 64Q10 10 83 8Q90 66 15 64" fill="#578b5c" stroke="#a8cb8a" stroke-width="2"/><path d="M10 73L73 17M40 45L30 22M53 35L74 42" stroke="#c3db9d" stroke-width="3"/>',
+blood:'<path d="M50 5Q44 25 25 47Q10 74 50 74Q90 74 75 47Z" fill="#a72e43" stroke="#e36c75" stroke-width="3"/><path d="M35 47Q25 60 39 65" fill="none" stroke="#ffadb0" stroke-width="4"/>'
+};
+return svg(bg+shapes[type],'0 0 100 80');
+}
 const cards={
-Strike:{cost:1,type:'attack',art:'⚔️',desc:'Deal 6 damage.',dmg:6},
-Guard:{cost:1,type:'skill',art:'🛡️',desc:'Gain 5 block.',block:5},
-Cleave:{cost:1,type:'attack',art:'🪓',desc:'Deal 9 damage.',dmg:9},
-Fortify:{cost:1,type:'skill',art:'🏰',desc:'Gain 9 block.',block:9},
-Rage:{cost:1,type:'power',art:'🔥',desc:'Gain 2 strength this battle.',str:2},
-Bloodlust:{cost:2,type:'attack',art:'🩸',desc:'Deal 14 damage. Heal 3.',dmg:14,heal:3},
-Focus:{cost:0,type:'skill',art:'✨',desc:'Draw 1 card.',draw:1},
-Barrage:{cost:1,type:'attack',art:'🗡️',desc:'Deal 4 damage twice.',dmg:4,hits:2},
-Momentum:{cost:1,type:'power',art:'⚡',desc:'Gain 1 strength every turn.',growth:1},
-Renewal:{cost:1,type:'skill',art:'🌿',desc:'Heal 4 HP.',heal:4},
-Surge:{cost:0,type:'skill',art:'💎',desc:'Gain 1 energy.',energy:1}
+Strike:{cost:1,type:'attack',art:'sword',dmg:6,desc:'Deal 6 damage.'},
+Guard:{cost:1,type:'skill',art:'shield',block:5,desc:'Gain 5 block.'},
+Cleave:{cost:1,type:'attack',art:'sword',dmg:9,desc:'Deal 9 damage.'},
+Fortify:{cost:1,type:'skill',art:'shield',block:10,desc:'Gain 10 block.'},
+Rage:{cost:1,type:'power',art:'fire',str:2,desc:'Gain 2 strength.'},
+Bloodlust:{cost:2,type:'attack',art:'blood',dmg:14,heal:3,desc:'Deal 14. Heal 3.'},
+Focus:{cost:0,type:'skill',art:'magic',draw:1,desc:'Draw 1 card.'},
+Barrage:{cost:1,type:'attack',art:'sword',dmg:4,hits:2,desc:'Deal 4 damage twice.'},
+Momentum:{cost:1,type:'power',art:'fire',growth:1,desc:'+1 strength every turn.'},
+Renewal:{cost:1,type:'skill',art:'leaf',heal:4,desc:'Heal 4 HP.'},
+Surge:{cost:0,type:'skill',art:'magic',energy:1,desc:'Gain 1 energy.'},
+Bulwark:{cost:1,type:'power',art:'shield',armor:3,desc:'+3 block every turn.'},
+Inferno:{cost:2,type:'attack',art:'fire',dmg:8,hits:3,desc:'Deal 8 damage 3 times.'},
+Reckless:{cost:0,type:'attack',art:'blood',dmg:10,self:3,desc:'Deal 10. Lose 3 HP.'},
+Execution:{cost:2,type:'attack',art:'sword',dmg:24,desc:'Deal 24 damage.'},
+Enlighten:{cost:1,type:'power',art:'magic',capacity:1,desc:'+1 energy each turn.'},
+Siphon:{cost:1,type:'attack',art:'blood',dmg:7,heal:5,desc:'Deal 7. Heal 5.'},
+Preparation:{cost:0,type:'skill',art:'magic',draw:2,desc:'Draw 2 cards.'}
 };
 const enemies=[
-{name:'Crypt Stalker',art:'💀',hp:28,atk:7},
-{name:'Ash Beast',art:'🐺',hp:35,atk:8},
-{name:'Hollow Knight',art:'👹',hp:42,atk:9},
-{name:'Venom Queen',art:'🕷️',hp:38,atk:10}
+{name:'Crypt Stalker',art:skeleton,hp:28,atk:7},
+{name:'Ash Beast',art:beast,hp:35,atk:8},
+{name:'Hollow Knight',art:()=>knight(true),hp:42,atk:9},
+{name:'Venom Queen',art:spider,hp:38,atk:10}
 ];
 let hp,maxHp,stage,gold,deck,draw,discard,hand;
-let energy,block,strength,growth,enemy,attack,active,bonus;
+let energy,block,strength,growth,enemy,attack,active,bonus,armor,capacity,relics;
 function shuffle(a){
 a=[...a];
 for(let i=a.length-1;i>0;i--){
@@ -114,35 +244,36 @@ let j=Math.floor(Math.random()*(i+1));
 return a;
 }
 function start(){
-hp=maxHp=70;stage=1;gold=0;bonus=0;
+hp=maxHp=70;stage=1;gold=0;bonus=0;relics=[];
 deck=['Strike','Strike','Strike','Strike','Guard','Guard','Guard','Cleave'];
-$('overlay').style.display='none';
 battle();
 }
 function battle(){
 let e=stage%5===0?
-{name:'The Abyss Lord',art:'🐉',hp:75,atk:14}:
+{name:'The Abyss Lord',art:()=>knight(true),hp:75,atk:14}:
 enemies[Math.floor(Math.random()*enemies.length)];
 enemy={...e,max:e.hp+stage*4};
 enemy.hp=enemy.max;
-enemy.atk+=Math.floor(stage*1.3);
-strength=bonus;growth=0;block=0;
+enemy.atk+=Math.floor(stage*1.1);
+strength=bonus;growth=0;block=0;armor=0;capacity=0;
 draw=shuffle(deck);discard=[];hand=[];
 active=true;
 $('overlay').style.display='none';
+$('playerArt').innerHTML=knight();
+$('enemyArt').innerHTML=enemy.art();
 newTurn();
 }
 function take(n){
-while(n--&&hand.length<8){
-if(!draw.length){
-draw=shuffle(discard);discard=[];
-}
+while(n--&&hand.length<7){
+if(!draw.length){draw=shuffle(discard);discard=[]}
 if(!draw.length)break;
 hand.push(draw.pop());
 }
 }
 function newTurn(){
-energy=3;block=0;strength+=growth;
+energy=3+capacity+relics.filter(r=>r==='Crystal').length;
+block=armor+relics.filter(r=>r==='Ward').length*3;
+strength+=growth;
 attack=enemy.atk+Math.floor(Math.random()*4);
 take(5);
 $('message').textContent='Choose your cards.';
@@ -152,28 +283,38 @@ function makeCard(name,fn,disabled=false){
 let c=cards[name],b=document.createElement('button');
 b.className='card '+c.type;
 b.disabled=disabled;
-b.innerHTML='<span class="cost">'+c.cost+'</span><span class="ctitle">'+name+'</span><span class="art">'+c.art+'</span><span class="desc">'+c.desc+'</span>';
+b.innerHTML=`<span class="cost">${c.cost}</span><span class="ctitle">${name}</span><div class="art">${art(c.art)}</div><span class="kind">${c.type}</span><span class="desc">${c.desc}</span>`;
 b.onclick=fn;
 return b;
 }
 function render(){
 $('floor').textContent='Floor '+stage;
-$('coins').textContent='Gold: '+gold;
+$('coins').textContent='Gold '+gold+' | Relics '+relics.length;
 $('php').textContent=hp+' / '+maxHp;
 $('pbar').style.width=Math.max(0,hp/maxHp*100)+'%';
 $('ehp').textContent=Math.max(0,enemy.hp)+' / '+enemy.max;
 $('ebar').style.width=Math.max(0,enemy.hp/enemy.max*100)+'%';
 $('enemyName').textContent=enemy.name;
-$('enemyArt').textContent=enemy.art;
-$('intent').textContent='⚔ Attack: '+attack;
-$('stats').textContent='🛡 '+block+'  ⚔ '+strength;
-$('energy').textContent='⚡ Energy: '+energy;
-$('piles').textContent='Draw: '+draw.length+' | Discard: '+discard.length;
+$('intent').textContent='ATTACK '+attack;
+$('stats').textContent='Block '+block+' | Strength '+strength;
+$('energy').textContent='ENERGY '+energy;
+$('piles').textContent='Draw '+draw.length+' | Discard '+discard.length;
 $('hand').replaceChildren();
 hand.forEach((name,i)=>{
 $('hand').append(makeCard(name,()=>play(i),!active||cards[name].cost>energy));
 });
 $('end').disabled=!active;
+}
+function effect(target,amount){
+let el=$(target);
+el.classList.remove('hit');
+void el.offsetWidth;
+el.classList.add('hit');
+let f=document.createElement('div');
+f.className='float';
+f.textContent=amount;
+el.append(f);
+setTimeout(()=>f.remove(),650);
 }
 function play(i){
 if(!active)return;
@@ -182,27 +323,38 @@ if(!c||energy<c.cost)return;
 energy-=c.cost;
 hand.splice(i,1);
 if(c.type!=='power')discard.push(name);
-if(c.dmg)enemy.hp-=(c.dmg+strength)*(c.hits||1);
+if(c.dmg){
+let damage=(c.dmg+strength)*(c.hits||1);
+enemy.hp-=damage;
+effect('opponent','-'+damage);
+$('player').classList.remove('lunge');
+void $('player').offsetWidth;
+$('player').classList.add('lunge');
+}
 block+=c.block||0;
 strength+=c.str||0;
 growth+=c.growth||0;
+armor+=c.armor||0;
+capacity+=c.capacity||0;
 energy+=c.energy||0;
-hp=Math.min(maxHp,hp+(c.heal||0));
+hp=Math.min(maxHp,hp+(c.heal||0))-(c.self||0);
 if(c.draw)take(c.draw);
 $('message').textContent=name+' played.';
+if(hp<=0){defeat();return}
 if(enemy.hp<=0){victory();return}
 render();
+}
+function defeat(){
+hp=0;active=false;render();
+show('Run Ended','You reached floor '+stage+'.','Restart Run',start);
 }
 function endTurn(){
 if(!active)return;
 let damage=Math.max(0,attack-block);
 hp-=damage;
+effect('player',damage?'-'+damage:'BLOCKED');
 discard.push(...hand);hand=[];
-if(hp<=0){
-hp=0;active=false;render();
-show('Run Ended','You reached floor '+stage+'.','Restart Run',start);
-return;
-}
+if(hp<=0){defeat();return}
 newTurn();
 $('message').textContent='Enemy dealt '+damage+' damage.';
 }
@@ -214,17 +366,9 @@ $('continue').textContent=label;
 $('continue').onclick=fn;
 $('overlay').style.display='flex';
 }
-function next(){
-stage++;battle();
-}
-function victory(){
-active=false;gold+=20+stage*3;
-render();
-if(stage%5===0){
-bonus++;
-hp=Math.min(maxHp,hp+15);
-}
-show('Victory!',stage%5===0?'Boss defeated! Permanent +1 strength and 15 HP restored.':'Choose a card to add to your deck.','Skip Reward',next);
+function next(){stage++;battle()}
+function reward(){
+show('Choose Your Reward','Add a card to your deck.','Skip Reward',next);
 let pool=Object.keys(cards).filter(n=>!['Strike','Guard'].includes(n));
 shuffle(pool).slice(0,3).forEach(name=>{
 $('choices').append(makeCard(name,()=>{
@@ -232,7 +376,31 @@ deck.push(name);next();
 }));
 });
 }
-start();
+function victory(){
+active=false;gold+=20+stage*3;
+render();
+if(stage%5===0){
+hp=Math.min(maxHp,hp+15);
+show('Boss Defeated','Choose a permanent relic. Relics stack.','Skip Relic',reward);
+let options=[
+['Crystal','+1 energy every turn'],
+['Ward','+3 block every turn'],
+['Fang','+2 starting strength']
+];
+options.forEach(([name,desc])=>{
+let b=document.createElement('button');
+b.className='card power';
+b.innerHTML=`<span class="ctitle">${name}</span><div class="art">${art(name==='Ward'?'shield':'magic')}</div><span class="desc">${desc}</span>`;
+b.onclick=()=>{
+relics.push(name);
+if(name==='Fang')bonus+=2;
+reward();
+};
+$('choices').append(b);
+});
+}else reward();
+}
+show('HOLLOW ASCENSION','Descend into the darkness. Build your deck. Become unstoppable.','Begin Run',start);
 </script>
 </body>
 </html>
