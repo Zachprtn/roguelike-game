@@ -634,8 +634,31 @@ body:has(#energy .mana-orb) #piles{bottom:calc(max(8px,env(safe-area-inset-botto
 .f13-offer .f13-reveal-item .card small,.f13-offer .f13-reveal-item .card .card-type{display:none}
 .f13-offer .f13-reveal-item .v11-relic-icon,.f13-offer .f13-reveal-item .v121-relic-icon{width:clamp(35px,10dvh,60px);height:clamp(35px,10dvh,60px)}
 
+#screen.mp-screen{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;overflow:auto;padding:max(7px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(7px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));background:linear-gradient(180deg,#070a10c2,#10131b4a 40%,#080b12ef),var(--mp-room) center/cover}
+#screen.mp-screen[hidden]{display:none!important}#screen.mp-screen h2{margin:0;color:#f8dfae;font:clamp(21px,5dvh,35px) Georgia;text-shadow:0 2px 5px #000}#screen.mp-screen p{margin:0;color:#ece0c5;font:clamp(11px,3dvh,16px) Georgia}
+#screen.mp-screen #options{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:5px;max-height:none;width:min(100%,1150px);overflow:visible}
+.mp-home{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;margin:auto;min-height:60dvh;width:min(440px,100%);padding:18px;background:#11151b9c;border-radius:8px}
+.mp-caption,.mp-small,.mp-label,.mp-presence,.mp-error,.mp-log{text-align:center;font:clamp(10px,2.9dvh,15px)/1.2 Georgia;color:#ecdec1;text-shadow:0 1px 4px #000}.mp-small{color:#c2b8a4}.mp-error{color:#ffa998}.mp-presence{color:#e4b093}.mp-presence.online,.mp-ready{color:#a9e5ba}.mp-ready{font:bold clamp(11px,3dvh,16px) Georgia;text-align:center}
+#screen.mp-screen #options button:not(.card){padding:7px 10px;border:1px solid #a98c5e;background:#15181ecf;color:#efdbb4;border-radius:5px;font:clamp(11px,3.1dvh,16px) Georgia;white-space:normal}
+#screen.mp-screen #options .mp-primary{background:linear-gradient(#8f6c3d,#46311d);border-color:#e2c58e;color:#fff0c9}#screen.mp-screen #options .mp-hero-choice.selected{border-color:#edc983;box-shadow:0 0 10px #c1a05d99}
+#screen.mp-screen #options button:disabled{opacity:.53}
+.mp-join{display:flex;gap:6px;justify-content:center;width:100%}.mp-code-input{width:min(62%,220px);background:#0c0f17d8;border:1px solid #aa946e;border-radius:5px;color:#f4e1bd;padding:8px;font:clamp(13px,3.5dvh,18px) Georgia;text-transform:uppercase}
+.mp-top,.mp-lobby-actions{display:flex;flex-wrap:wrap;gap:7px;align-items:center;justify-content:center}
+.mp-arena{display:flex;gap:clamp(5px,2vw,24px);justify-content:center;align-items:stretch;min-height:125px}.mp-unit{min-width:0;flex:1 1 0;max-width:34%;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;text-align:center;color:#f2e3c9}.mp-unit.mp-you .mp-name{color:#f4d48e}.mp-name{font:bold clamp(14px,3.5dvh,23px) Georgia;text-shadow:0 2px 5px #000}
+.mp-art{height:clamp(85px,25dvh,230px);width:100%;object-fit:contain;filter:drop-shadow(0 5px 7px #000b)}
+.mp-screen:has(.mp-hero-choice) .mp-art{height:clamp(120px,38dvh,320px)}
+.mp-empty{margin:auto;font:clamp(13px,4dvh,22px) Georgia;border:1px dashed #a89262aa;padding:18px 8px;border-radius:8px}
+.mp-hp{width:min(94%,200px);height:18px;border:1px solid #ac936c;background:#341c25;position:relative;border-radius:6px;overflow:hidden}.mp-hp i{height:100%;background:linear-gradient(#d56156,#922e38);display:block}.mp-hp span{position:absolute;inset:0;font:11px/16px Arial;text-shadow:0 1px 2px black}
+.mp-stats,.mp-intent{font:clamp(9px,2.6dvh,13px) Georgia;color:#efdfc2;text-align:center;text-shadow:0 1px 4px #000}.mp-intent{background:#17171fc9;border:1px solid #a58f62;padding:3px 6px;color:#ffdca3;border-radius:4px}
+.mp-log{min-height:17px;background:#10131ab0;padding:2px}
+.mp-hand{display:flex;justify-content:center;gap:5px;min-height:90px;flex-wrap:nowrap;overflow:auto;padding:4px}
+.mp-hand .card{flex:0 1 clamp(72px,16vw,155px);width:clamp(72px,16vw,155px);height:clamp(88px,27dvh,190px);min-width:61px;cursor:pointer}
+.mp-hand .card:disabled{filter:saturate(.6);opacity:.55}.mp-hand .card b{font-size:clamp(9px,2.8dvh,14px)}.mp-hand .card small{font-size:clamp(8px,2.4dvh,12px)}
+@media(max-height:430px) and (orientation:landscape){#screen.mp-screen{gap:2px}.mp-art{height:clamp(60px,20dvh,105px)}.mp-arena{min-height:100px}.mp-hand .card{height:clamp(75px,25dvh,110px)}#screen.mp-screen #options{gap:3px}#screen.mp-screen #options button:not(.card){padding:4px 8px}.mp-hp{height:14px}.mp-hp span{line-height:12px}}
+@media(orientation:portrait){.mp-arena{gap:4px}.mp-hand{flex-wrap:wrap}.mp-hand .card{flex-basis:28%;height:clamp(100px,20dvh,165px)}.mp-home{min-height:50dvh}}
+
 </style></head><body><div id=game><header><b id="game-version">HOLLOW ASCENSION · V0.12</b><span id=info></span><div class="header-actions"><button id="relic-inspect">Relics</button><button id="map-inspect">Map</button><button id="settings-open">Settings</button><button id="sound-toggle" onclick="toggleSound()" aria-pressed="false">Sound: On</button><button onclick="menu()">Menu</button></div></header><div id="relic-strip" aria-label="Equipped relics"></div><div id=arena></div><div id=log role="status" aria-live="polite"></div><div id=controls><span id=energy></span><span id=piles></span><button id="end-turn" onclick="endTurn()">End Turn</button></div><div id=hand></div></div><div id=screen></div><button id=update hidden>Update available</button><script>
-const VERSION='0.13',KEY='hollow-save-3', $=x=>document.getElementById(x), rnd=n=>Math.floor(runRandom()*n), pick=a=>a[rnd(a.length)], shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const VERSION='0.14',KEY='hollow-save-3', $=x=>document.getElementById(x), rnd=n=>Math.floor(runRandom()*n), pick=a=>a[rnd(a.length)], shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 // name, cost, type, effect, amount, artwork motif
 const defs=[['Strike',1,'attack','damage',6,'sword'],['Guard',1,'skill','block',6,'shield'],['Cleave',1,'attack','all',7,'axe'],['Fortify',1,'skill','block',10,'tower'],['Rage',1,'power','strength',2,'flame'],['Bloodlust',2,'attack','drain',14,'blood'],['Focus',0,'skill','draw',1,'eye'],['Barrage',1,'attack','multi',4,'daggers'],['Momentum',1,'power','growth',1,'bolt'],['Renewal',1,'skill','heal',4,'leaf'],['Surge',0,'skill','energy',1,'gem'],['Bulwark',1,'power','armor',3,'wall'],['Inferno',2,'attack','multi',8,'sun'],['Reckless',0,'attack','reckless',10,'skull'],['Execution',2,'attack','damage',24,'scythe'],['Enlighten',1,'power','capacity',1,'halo'],['Siphon',1,'attack','drain',7,'spiral'],['Preparation',0,'skill','draw',2,'scroll'],['Venom',1,'skill','poison',5,'vial'],['Lacerate',1,'attack','bleed',7,'claw'],['Expose',1,'skill','vulnerable',3,'target'],['Cripple',1,'skill','weak',3,'chain'],['Catalyst',1,'skill','double',2,'flask'],['Iron Will',1,'power','armor',5,'helm'],['Thunderclap',2,'attack','all',15,'storm'],['Quick Cut',0,'attack','damage',4,'knife'],['Meditate',1,'skill','meditate',2,'moon'],['Battle Cry',0,'skill','strength',1,'horn'],['Toxic Cloud',2,'skill','cloud',6,'cloud'],['Shield Bash',1,'attack','bash',5,'mace'],['Adrenaline',0,'skill','adrenaline',2,'heart'],['Blood Pact',1,'power','growth',2,'rune'],['Riposte',1,'skill','riposte',7,'cross'],['Second Wind',1,'skill','heal',8,'feather'],['Overcharge',2,'power','capacity',2,'orb'],['Plague',1,'power','plague',2,'bug'],['Twin Fang',1,'attack','multi',5,'fang'],['Pierce',1,'attack','pierce',9,'arrow'],['Aegis',2,'skill','block',22,'star'],['Devour',2,'attack','drain',22,'jaw']];
 const C=Object.fromEntries(defs.map(d=>[d[0],d]));
@@ -1602,6 +1625,61 @@ eventRoom=function(){
  // A physical scene object is the risk action; the safe fallback remains a clear separate choice.
  bar.append(actionButton('Safe · '+data[2],()=>fSafe(selections.idx()),'f13-safe'));bar.append(actionButton('Leave',fLeave,'f13-secondary'));bar.append(actionButton('Fate history',()=>fateHistory(),'f13-secondary'));
 };
+
+// V0.14 networking playtest. Never reads or writes the solo run state.
+const MP_RELAY='https://hollow-ascension-coop-relay.slopedopal.chatgpt.site',MP_KEY='hollow-coop-session-014',MP_PROTOCOL=1;
+let mpSession=null,mpSnapshot=null,mpActive=false,mpPoll=null,mpGeneration=0,mpBusy=false,mpError='',mpRetry=null,mpLastRender='';
+function mpRead(){try{let x=JSON.parse(localStorage.getItem(MP_KEY));return x&&typeof x.code==='string'&&typeof x.token==='string'?x:null}catch{return null}}
+function mpStore(x){mpSession=x;try{if(x)localStorage.setItem(MP_KEY,JSON.stringify(x));else localStorage.removeItem(MP_KEY)}catch{}}
+function mpStop(){mpActive=false;mpGeneration++;clearTimeout(mpPoll);mpPoll=null;mpBusy=false;mpRetry=null;mpLastRender='';mpSnapshot=null}
+async function mpFetch(path,body={}){let ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),8500);try{let r=await fetch(MP_RELAY+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({protocol:MP_PROTOCOL,...body}),cache:'no-store',signal:ctl.signal});let data=await r.json();if(!r.ok){let e=new Error(data.error||'Relay error');e.status=r.status;throw e}return data}finally{clearTimeout(timer)}}
+function mpId(){return typeof crypto.randomUUID==='function'?crypto.randomUUID():Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('')}
+function mpAuth(){return {code:mpSession?.code,token:mpSession?.token}}
+function mpSet(data){if(!mpSnapshot||data.revision>=mpSnapshot.revision)mpSnapshot=data;mpError='';renderMp()}
+function mpSchedule(){clearTimeout(mpPoll);if(mpActive)mpPoll=setTimeout(mpTick,1250)}
+async function mpTick(){if(!mpActive||!mpSession)return;let g=mpGeneration;if(mpBusy){mpSchedule();return}try{let data=await mpFetch('/api/state',mpAuth());if(g!==mpGeneration||!mpActive)return;mpSet(data)}catch(e){if(g!==mpGeneration||!mpActive)return;mpError=e.status===404?'Room expired. Return to the lobby menu.':'Connection interrupted · retrying';renderMp()}finally{if(g===mpGeneration)mpSchedule()}}
+function mpShell(title,desc){screen(title,desc,[]);let el=$('screen');el.classList.add('mp-screen');el.style.setProperty('--mp-room','url("'+FATE13_VAULT+'")');return $('options')}
+function mpText(parent,txt,cls=''){let x=node('div',cls,txt);parent.append(x);return x}
+function mpButton(parent,txt,fn,cls=''){let x=actionButton(txt,fn,cls);parent.append(x);return x}
+function mpHome(message=''){mpStop();mpSession=mpRead();let opts=mpShell('Two-player Co-op','Online networking playtest · 3 shared encounters'),box=node('div','mp-home');opts.append(box);mpText(box,'Private room codes · Two players · Simultaneous turns','mp-caption');if(message)mpText(box,message,'mp-error');
+ mpButton(box,'Host room',()=>mpConnect('create'),'mp-primary');
+ let form=node('div','mp-join'),input=node('input','mp-code-input');input.placeholder='8-character room code';input.maxLength=8;input.autocapitalize='characters';input.autocomplete='off';input.spellcheck=false;input.setAttribute('aria-label','Room code');form.append(input);mpButton(form,'Join room',()=>mpConnect('join',String(input.value||'').trim().toUpperCase()),'mp-primary');box.append(form);
+ if(mpSession){mpButton(box,'Reconnect · '+mpSession.code,()=>mpConnect('state'),'mp-primary');mpButton(box,'Forget saved room',()=>{mpStore(null);mpHome()},'mp-secondary')}
+ mpText(box,'This playtest is separate from your solo save and does not award mastery.','mp-small');mpButton(box,'Back',()=>titlePage('play'),'mp-secondary')
+}
+async function mpConnect(kind,code=''){if(mpBusy)return;if(kind==='join'&&!/^[A-HJ-NP-Z2-9]{8}$/.test(code)){mpHome('Enter the 8-character room code.');return}mpBusy=true;let old=mpGeneration;let opts=mpShell('Connecting…','Contacting the multiplayer relay');mpButton(opts,'Cancel',()=>mpHome(),'mp-secondary');try{let data=await mpFetch('/api/'+kind,kind==='state'?mpAuth():kind==='join'?{code}:{});if(old!==mpGeneration)return;if(kind!=='state')mpStore({code:data.code,token:data.token});mpActive=true;mpBusy=false;mpError='';mpRetry=null;mpSnapshot=data;mpLastRender='';renderMp(true);mpSchedule()}catch(e){if(old===mpGeneration){mpBusy=false;mpHome(e.message||'Could not connect.')}}}
+async function mpSend(type,fields={},existing=null){if(mpBusy||!mpActive||!mpSession)return;let a=existing||{type,...fields,id:mpId()},g=mpGeneration;mpBusy=true;mpRetry=null;renderMp(true);try{let data=await mpFetch('/api/action',{...mpAuth(),action:a});if(g!==mpGeneration)return;mpBusy=false;mpSet(data)}catch(e){if(g!==mpGeneration)return;mpBusy=false;mpError=e.message||'Unable to send action.';if(!e.status||e.status>=500||e.message.includes('busy'))mpRetry=a;renderMp(true)}finally{if(g===mpGeneration)mpSchedule()}}
+function mpBar(hp,max){let v=node('div','mp-hp'),fill=node('i');fill.style.width=(Math.max(0,hp)/Math.max(1,max)*100)+'%';v.append(fill);v.append(node('span','',hp+'/'+max));return v}
+function mpArt(name,hero){let img=node('img','mp-art');img.alt=name;img.draggable=false;img.src=(hero&&HEROES[name]?.art)||V111_ENEMY_ART[name]||characterArt[name==='Hollow Guardian'?'Hollow Knight':name]||characterArt['Crypt Stalker'];return img}
+function mpPerson(parent,p,i,you,lobby=false){let el=node('div','mp-unit'+(i===you?' mp-you':''));if(!p){el.append(node('div','mp-empty','Waiting for Player 2…'));parent.append(el);return el}
+ mpText(el,'Player '+(i+1)+(i===you?' · You':''),'mp-label');mpText(el,p.online?'● Connected':'○ Reconnecting','mp-presence'+(p.online?' online':''));mpText(el,p.hero,'mp-name');el.append(mpArt(p.hero,true));
+ if(lobby){mpText(el,p.ready?'Ready':'Not ready',p.ready?'mp-ready':'mp-small')}
+ else{el.append(mpBar(p.hp,p.max));mpText(el,'Block '+p.block+' · Energy '+p.energy+(p.hero==='Mage'?' · Mana '+p.mana+' · Overload '+p.over:' · STR '+p.str),'mp-stats');if(p.hp===0)mpText(el,'Downed','mp-error');else if(p.ended)mpText(el,'Turn ended','mp-ready');else mpText(el,p.handCount+' cards in hand','mp-small')}
+ parent.append(el);return el
+}
+function mpCard(n,click,disabled){let old=s,oldPreview=previewMode;let card;try{s=undefined;previewMode=true;card=cardButton(n,()=>{},false)}finally{s=old;previewMode=oldPreview}card.classList.remove('preview-only');card.disabled=disabled;card.onclick=click;return card}
+function renderMp(force=false){if(!mpActive||!mpSnapshot)return;let d=mpSnapshot,st=d.state,me=st.players[d.you];if(!me)return;
+ let key=[d.revision,st.players.map(p=>p?.online).join(','),mpBusy,mpError,mpRetry?.id||''].join('|');if(!force&&key===mpLastRender)return;mpLastRender=key;
+ let title=st.phase==='lobby'?'Co-op Lobby':st.phase==='battle'?'Co-op · Encounter '+(st.encounter+1)+'/3':st.phase==='between'?'Encounter won':st.phase==='victory'?'Co-op Playtest Complete':'Both Heroes Fallen';
+ let opts=mpShell(title,'Room '+d.code+' · Player '+(d.you+1)+(st.phase==='battle'?' · Turn '+st.turn:''));
+ let top=node('div','mp-top');opts.append(top);mpButton(top,'Copy room code',()=>{if(typeof navigator!=='undefined'&&navigator.clipboard?.writeText)navigator.clipboard.writeText(d.code).then(()=>{mpError='Room code copied.';renderMp(true)}).catch(()=>{mpError='Room code: '+d.code;renderMp(true)});else{mpError='Room code: '+d.code;renderMp(true)}},'mp-secondary');mpButton(top,'Leave screen',()=>mpHome(),'mp-secondary');if(mpError)mpText(top,mpError,'mp-error');if(mpRetry)mpButton(top,'Retry action',()=>mpSend(mpRetry.type,{},mpRetry),'mp-secondary');
+ let arena=node('div','mp-arena');opts.append(arena);
+ if(st.phase==='lobby'){mpPerson(arena,st.players[0],0,d.you,true);mpPerson(arena,st.players[1],1,d.you,true);let panel=node('div','mp-lobby-actions');opts.append(panel);
+  for(let hero of ['Ravager','Mage']){let b=mpButton(panel,hero,()=>mpSend('hero',{hero}),'mp-hero-choice'+(me.hero===hero?' selected':''));b.disabled=mpBusy}
+  let b=mpButton(panel,me.ready?'Not Ready':'Ready',()=>mpSend('ready',{ready:!me.ready}),'mp-primary');b.disabled=mpBusy;
+  if(d.you===0){let start=mpButton(panel,'Start co-op playtest',()=>mpSend('start'),'mp-primary');start.disabled=mpBusy||!st.players[1]||!st.players.every(p=>p.ready&&p.online)}else mpText(panel,'Host starts once both are ready.','mp-small');return
+ }
+ mpPerson(arena,st.players[0],0,d.you);if(st.enemy){let e=st.enemy, enemy=node('div','mp-unit mp-enemy');mpText(enemy,e.name,'mp-name');enemy.append(mpArt(e.name,false));enemy.append(mpBar(e.hp,e.max));mpText(enemy,'Block '+e.block+' · Bleed '+e.bleed+' · Burn '+e.burn,'mp-stats');if(st.phase==='battle'){let intent=e.intent;mpText(enemy,intent.kind==='attack'?'Attack '+intent.value+' → P'+(intent.target+1):intent.kind==='cleave'?'Cleave '+intent.value+' → Both':'Defend '+intent.value,'mp-intent')}arena.append(enemy)}mpPerson(arena,st.players[1],1,d.you);
+ if(st.log.length)mpText(opts,st.log.slice(-2).join('  ·  '),'mp-log');
+ if(st.phase==='battle'){
+  let row=node('div','mp-hand');opts.append(row);for(let c of me.hand||[]){let cost=cardDef(c.n)?.[1]||0;row.append(mpCard(c.n,()=>mpSend('play',{card:c.id}),mpBusy||me.ended||me.hp<=0||cost>me.energy))}
+  let footer=node('div','mp-lobby-actions');opts.append(footer);let end=mpButton(footer,me.hp<=0?'Downed':me.ended?'Waiting for teammate…':'End Turn',()=>mpSend('end'),'mp-primary');end.disabled=mpBusy||me.ended||me.hp<=0;mpText(footer,'Draw '+me.draw+' · Discard '+me.discard,'mp-small');
+ }else if(st.phase==='between'){let b=mpButton(opts,me.ready?'Waiting for teammate…':'Ready for next encounter',()=>mpSend('ready',{ready:true}),'mp-primary');b.disabled=mpBusy||me.ready;mpText(opts,'Downed heroes return with 25% HP.','mp-small')}
+ else{mpText(opts,st.phase==='victory'?'All three synchronized encounters completed.':'The shared run ended.','mp-caption');mpButton(opts,'Return to multiplayer menu',()=>mpHome(),'mp-primary')}
+}
+const pre14Screen=screen;screen=function(title,desc,opts){$('screen').classList.remove('mp-screen');return pre14Screen(title,desc,opts)};
+const pre14Title=titlePage;titlePage=function(page='main'){if(page==='multi'||page==='join'){mpHome();return}mpStop();$('screen').classList.remove('mp-screen');return pre14Title(page)};
+const pre14Lobby=openLobby;openLobby=function(mode='solo'){if(mode==='multi')return mpHome();mpStop();$('screen').classList.remove('mp-screen');return pre14Lobby(mode)};
 
 $("game-version").textContent="HOLLOW ASCENSION · V"+VERSION;initSound();menu();check();document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});window.addEventListener('focus',check);setInterval(check,60000);
 </script></body></html>
