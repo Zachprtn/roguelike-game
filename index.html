@@ -33,8 +33,29 @@
 .fx-locked #hand,.fx-locked #controls button,.fx-locked #arena{pointer-events:none}
 @media(prefers-reduced-motion:reduce){.character-art img,.fx-number,.fx-impact,.fx-ghost,.fx-card,.card.fx-draw{animation:none!important}.fx-number{opacity:1}.fx-impact,.fx-ghost,.fx-card{display:none}}
 
-</style></head><body><div id=game><header><b>HOLLOW ASCENSION · V0.7</b><span id=info></span><div class="header-actions"><button id="sound-toggle" onclick="toggleSound()" aria-pressed="false">Sound: On</button><button onclick="menu()">Menu</button></div></header><div id=arena></div><div id=log></div><div id=controls><span id=energy></span><span id=piles></span><button onclick="endTurn()">End Turn</button></div><div id=hand></div></div><div id=screen></div><button id=update hidden>Update available</button><script>
-const VERSION='0.7',KEY='hollow-save-3', $=x=>document.getElementById(x), rnd=n=>Math.floor(Math.random()*n), pick=a=>a[rnd(a.length)], shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+/* V0.8 full-bleed title screen. Combat overlays retain their original layout. */
+#screen.title-screen{padding:0;display:block;overflow:hidden;background:#10151b url('./menu.jpg') center center/cover no-repeat;isolation:isolate;text-align:left}
+#screen.title-screen[hidden]{display:none}
+.title-screen::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,13,18,.43),rgba(8,13,18,.12) 48%,transparent 72%);z-index:-1;pointer-events:none}
+.title-mist{position:absolute;inset:-12%;pointer-events:none;opacity:.22;background:radial-gradient(ellipse at 55% 80%,#9baebd55,transparent 48%),radial-gradient(ellipse at 80% 62%,#95a5ad30,transparent 50%);animation:menuMist 18s ease-in-out infinite alternate;z-index:-1}
+@keyframes menuMist{to{transform:translate(5%,-3%) scale(1.1);opacity:.34}}
+.title-embers{position:absolute;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
+.title-embers i{position:absolute;left:var(--x);bottom:var(--y);width:2px;height:2px;background:#ffc881;border-radius:50%;box-shadow:0 0 5px #ff7c36;opacity:0;animation:menuEmber var(--dur) var(--delay) infinite linear}
+@keyframes menuEmber{0%{opacity:0;transform:translate(0,0)}18%{opacity:.75}80%{opacity:.2}100%{opacity:0;transform:translate(14px,-75px)}}
+.title-content{height:100%;width:min(57%,620px);padding:max(12px,env(safe-area-inset-top)) 0 max(10px,env(safe-area-inset-bottom)) max(5.1vw,env(safe-area-inset-left));display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:clamp(12px,5dvh,32px);position:relative;z-index:1}
+.title-logo{margin:0;font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:clamp(26px,9.8dvh,76px);line-height:.9;letter-spacing:.045em;text-align:left;color:#e4cda8;text-shadow:0 2px 3px #000b,0 0 18px #d6a76525}
+.title-logo span{display:block}
+.title-nav{width:100%;display:flex;flex-direction:column;align-items:flex-start;gap:clamp(1px,1.1dvh,8px)}
+.title-nav button{display:block;max-width:100%;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;text-align:left;margin:0;padding:clamp(4px,1.9dvh,12px) 0;min-height:34px;font:400 clamp(14px,4.6dvh,31px)/1.05 Georgia,'Times New Roman',serif;letter-spacing:.045em;text-transform:uppercase;color:#e0c9a5;text-shadow:0 2px 3px #000;touch-action:manipulation;transition:color .16s,text-shadow .16s,transform .16s}
+.title-nav button:active,.title-nav button:focus-visible{color:#fff1c8;text-shadow:0 0 12px #ffba5e,0 1px 3px #000;transform:translateX(4px)}.title-nav button:focus-visible{outline:1px dashed #ffe2ad;outline-offset:4px}
+.title-note{font:clamp(12px,3.5dvh,20px)/1.35 Georgia;color:#e1d4c1;text-shadow:0 2px 3px #000;margin:0 0 5px;text-align:left;max-width:95%}
+.title-version{position:absolute;bottom:max(7px,env(safe-area-inset-bottom));right:max(12px,env(safe-area-inset-right));font:11px Georgia;color:#c8bca8;text-shadow:0 1px 3px #000}
+@media(orientation:portrait){#screen.title-screen{background-position:60% center}.title-content{width:100%;padding-left:max(8vw,env(safe-area-inset-left));justify-content:center}.title-screen::before{background:linear-gradient(90deg,#070b11b0,#070b1155 70%,transparent)}.title-logo{font-size:clamp(34px,10vw,65px)}.title-nav button{font-size:clamp(20px,5vw,28px);min-height:44px}.title-note{font-size:16px}}
+@media(orientation:landscape) and (max-height:320px){.title-content{gap:8px}.title-logo{font-size:8.4dvh}.title-nav button{font-size:4.4dvh;min-height:28px;padding:5px 0}}
+@media(prefers-reduced-motion:reduce){.title-mist,.title-embers i{animation:none}.title-nav button{transition:none}}
+
+</style></head><body><div id=game><header><b>HOLLOW ASCENSION · V0.8</b><span id=info></span><div class="header-actions"><button id="sound-toggle" onclick="toggleSound()" aria-pressed="false">Sound: On</button><button onclick="menu()">Menu</button></div></header><div id=arena></div><div id=log></div><div id=controls><span id=energy></span><span id=piles></span><button onclick="endTurn()">End Turn</button></div><div id=hand></div></div><div id=screen></div><button id=update hidden>Update available</button><script>
+const VERSION='0.8',KEY='hollow-save-3', $=x=>document.getElementById(x), rnd=n=>Math.floor(Math.random()*n), pick=a=>a[rnd(a.length)], shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 // name, cost, type, effect, amount, artwork motif
 const defs=[['Strike',1,'attack','damage',6,'sword'],['Guard',1,'skill','block',6,'shield'],['Cleave',1,'attack','all',7,'axe'],['Fortify',1,'skill','block',10,'tower'],['Rage',1,'power','strength',2,'flame'],['Bloodlust',2,'attack','drain',14,'blood'],['Focus',0,'skill','draw',1,'eye'],['Barrage',1,'attack','multi',4,'daggers'],['Momentum',1,'power','growth',1,'bolt'],['Renewal',1,'skill','heal',4,'leaf'],['Surge',0,'skill','energy',1,'gem'],['Bulwark',1,'power','armor',3,'wall'],['Inferno',2,'attack','multi',8,'sun'],['Reckless',0,'attack','reckless',10,'skull'],['Execution',2,'attack','damage',24,'scythe'],['Enlighten',1,'power','capacity',1,'halo'],['Siphon',1,'attack','drain',7,'spiral'],['Preparation',0,'skill','draw',2,'scroll'],['Venom',1,'skill','poison',5,'vial'],['Lacerate',1,'attack','bleed',7,'claw'],['Expose',1,'skill','vulnerable',3,'target'],['Cripple',1,'skill','weak',3,'chain'],['Catalyst',1,'skill','double',2,'flask'],['Iron Will',1,'power','armor',5,'helm'],['Thunderclap',2,'attack','all',15,'storm'],['Quick Cut',0,'attack','damage',4,'knife'],['Meditate',1,'skill','meditate',2,'moon'],['Battle Cry',0,'skill','strength',1,'horn'],['Toxic Cloud',2,'skill','cloud',6,'cloud'],['Shield Bash',1,'attack','bash',5,'mace'],['Adrenaline',0,'skill','adrenaline',2,'heart'],['Blood Pact',1,'power','growth',2,'rune'],['Riposte',1,'skill','riposte',7,'cross'],['Second Wind',1,'skill','heal',8,'feather'],['Overcharge',2,'power','capacity',2,'orb'],['Plague',1,'power','plague',2,'bug'],['Twin Fang',1,'attack','multi',5,'fang'],['Pierce',1,'attack','pierce',9,'arrow'],['Aegis',2,'skill','block',22,'star'],['Devour',2,'attack','drain',22,'jaw']];
 const C=Object.fromEntries(defs.map(d=>[d[0],d]));
@@ -42,8 +63,8 @@ const motifs={sword:'M20 70L75 8L83 4L80 23L32 77Z',shield:'M20 18L50 6L80 18L74
 function art(d){let i=defs.indexOf(d);return `<span class="card-art" role="img" aria-label="${d[0]} illustration" style="background-position:${(i%8)*100/7}% ${Math.floor(i/8)*25}%"></span>`}
 const relics=[['Crystal','+1 energy each turn'],['Ward','+3 block each turn'],['Fang','+2 starting strength'],['Heart','+10 maximum HP'],['Ember','Deal 3 damage to all enemies each turn'],['Venom Ring','Apply 2 poison each turn'],['Crown','Draw 1 extra card each turn'],['Coin','Gain 10 extra gold after combat'],['Bandage','Heal 4 after combat'],['Shell','Start combat with 8 block'],['Blade','+1 attack damage'],['Thorns','Reflect 3 damage on enemy attacks'],['Hourglass','Gain 1 strength each turn'],['Lantern','+1 energy on first turn'],['Moss','Heal 1 each turn'],['Ruby','Heal 8 after bosses'],['Compass','Gain 5 gold at campfires'],['Tome','Start combat with 2 armor'],['Mask','Apply 1 weak at combat start'],['Banner','Start combat with 1 growth']];
 let s;const count=n=>s.relics.filter(x=>x===n).length;function save(){if(s)try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){$('log').textContent='Save unavailable'}}function load(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}}
-function screen(title,desc,opts){let el=$('screen');el.hidden=false;el.innerHTML='<h2></h2><p></p><div id=options></div>';el.querySelector('h2').textContent=title;el.querySelector('p').textContent=desc;for(let [label,fn] of opts){let b=document.createElement('button');b.textContent=label;b.onclick=fn;$('options').append(b)}}
-function menu(){save();let opts=[['New Run',start]];if(load()&&load().phase!=='dead')opts.unshift(['Continue Run',()=>{s=load();resume()}]);screen('HOLLOW ASCENSION','V0.7 · Combat Effects',opts)}
+function screen(title,desc,opts){let el=$('screen');el.classList.remove('title-screen');el.hidden=false;el.innerHTML='<h2></h2><p></p><div id=options></div>';el.querySelector('h2').textContent=title;el.querySelector('p').textContent=desc;for(let [label,fn] of opts){let b=document.createElement('button');b.textContent=label;b.onclick=fn;$('options').append(b)}}
+function menu(){save();titlePage('main')}
 function start(){s={hp:80,max:80,floor:1,gold:0,deck:[...Array(5).fill('Strike'),...Array(4).fill('Guard'),'Cleave'],relics:[],phase:'battle'};battle()}
 const types=[['Crypt Stalker',20,4,['attack','weak','multi']],['Ash Beast',23,5,['attack','buff','charge','heavy']],['Hollow Knight',26,5,['attack','defend','heavy']],['Venom Queen',24,4,['poison','attack','summon']],['Blood Cultist',22,5,['buff','attack','heal']],['Stone Golem',30,5,['defend','charge','heavy']],['Necromancer',25,4,['summon','attack','heal']]];
 function enemy(t,elite=false){let [name,hp,atk,moves]=t;return {name,max:hp+Math.max(0,s.floor-1)*3+(elite?12:0),hp:hp+Math.max(0,s.floor-1)*3+(elite?12:0),atk:atk+Math.floor((s.floor-1)*.7)+(elite?2:0),moves,step:0,block:0,str:0,poison:0,bleed:0,weak:count('Mask'),vulnerable:0}}
@@ -111,6 +132,39 @@ if(!terminal){let cards=[...$('hand').children];let newCount=action==='end'?card
 fxBusy=true;$('game').classList.add('fx-locked');fxTimer=setTimeout(()=>{if(terminal)$('screen').hidden=false;fxBusy=false;$('game').classList.remove('fx-locked')},terminal?530:220)}
 // Menu remains available during effects, but cancels any pending reveal.
 const originalMenu=menu;menu=function(){clearFx();originalMenu()};
+
+// Title navigation only; saved combat state remains in the existing storage key.
+function titlePage(page='main'){
+ const el=$('screen');el.classList.add('title-screen');el.hidden=false;
+ el.innerHTML='<div class="title-mist" aria-hidden="true"></div><div class="title-embers" aria-hidden="true"></div><div class="title-content"><h1 class="title-logo"><span>HOLLOW</span><span>ASCENSION</span></h1><nav class="title-nav" aria-label="Game menu"></nav></div><span class="title-version">V'+VERSION+'</span>';
+ const nav=el.querySelector('.title-nav'),embers=el.querySelector('.title-embers');
+ for(let i=0;i<12;i++){let dot=document.createElement('i');dot.style.setProperty('--x',(61+(i*17)%37)+'%');dot.style.setProperty('--y',(18+(i*11)%50)+'%');dot.style.setProperty('--dur',(4+i%5)+'s');dot.style.setProperty('--delay',(-i*.63)+'s');embers.append(dot)}
+ function action(label,fn){let b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;nav.append(b)}
+ function note(label){let p=document.createElement('p');p.className='title-note';p.textContent=label;nav.append(p)}
+ const back=()=>titlePage('main');
+ if(page==='main'){
+  action('Play',()=>titlePage('play'));action('Unlocks',()=>titlePage('unlocks'));action('Run History',()=>titlePage('history'));action('Settings',()=>titlePage('settings'));
+ }else if(page==='play'){
+  action('Single Player',()=>titlePage('single'));action('Multiplayer',()=>titlePage('multi'));action('Back',back);
+ }else if(page==='single'){
+  const saved=load();
+  if(saved&&saved.phase!=='dead')action('Continue Run',()=>{s=load();leaveTitle();resume()});
+  action('New Run',()=>{if(saved&&saved.phase!=='dead')titlePage('confirm');else{leaveTitle();start()}});
+  action('Back',()=>titlePage('play'));
+ }else if(page==='confirm'){
+  note('Starting a new run will replace your current run.');action('Begin New Run',()=>{leaveTitle();start()});action('Cancel',()=>titlePage('single'));
+ }else if(page==='multi'){
+  note('Multiplayer · Coming Soon');action('Back',()=>titlePage('play'));
+ }else if(page==='unlocks'){
+  note('Character progression · Coming Soon');action('Back',back);
+ }else if(page==='history'){
+  note('Run History · Coming Soon');action('Back',back);
+ }else if(page==='settings'){
+  action(muted?'Sound Effects: Off':'Sound Effects: On',()=>{toggleSound();titlePage('settings')});
+  note('More settings coming soon.');action('Back',back);
+ }
+}
+function leaveTitle(){const el=$('screen');el.classList.remove('title-screen');el.hidden=true}
 
 initSound();menu();check();document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});window.addEventListener('focus',check);setInterval(check,60000);
 </script></body></html>
